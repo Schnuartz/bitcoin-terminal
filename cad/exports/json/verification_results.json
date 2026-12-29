@@ -1,0 +1,231 @@
+{
+  "stl_integrity": {
+    "bitcoin_terminal_stand.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 94988.39,
+      "extents_mm": [
+        130.0,
+        80.0,
+        39.66
+      ],
+      "tris": 11420,
+      "z_min_mm": 0.0
+    },
+    "stand_spacer_sandmann_18mm.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 21472.63,
+      "extents_mm": [
+        116.4,
+        36.2,
+        7.0
+      ],
+      "tris": 3392,
+      "z_min_mm": 0.0
+    },
+    "stand_spacer_slim_14mm.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 35634.21,
+      "extents_mm": [
+        116.4,
+        36.2,
+        11.0
+      ],
+      "tris": 3392,
+      "z_min_mm": 0.0
+    },
+    "sandmann_case_cover.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 36074.77,
+      "extents_mm": [
+        117.0,
+        69.0,
+        18.0
+      ],
+      "tris": 24266,
+      "z_min_mm": 0.0
+    },
+    "case_slim_14mm.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 23900.97,
+      "extents_mm": [
+        117.0,
+        69.0,
+        14.0
+      ],
+      "tris": 8168,
+      "z_min_mm": 0.0
+    },
+    "case_battery_22mm.stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 34434.86,
+      "extents_mm": [
+        117.0,
+        69.0,
+        22.0
+      ],
+      "tris": 10392,
+      "z_min_mm": 0.0
+    }
+  },
+  "collisions": [
+    {
+      "pair": "Stand vs A_Sandmann18_with_Spacer18",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "Stand vs Spacer(A_Sandmann18_with_Spacer18)",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "A_Sandmann18_with_Spacer18 vs Spacer(A_Sandmann18_with_Spacer18)",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "Stand vs B_Slim14_with_Spacer14",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "Stand vs Spacer(B_Slim14_with_Spacer14)",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "B_Slim14_with_Spacer14 vs Spacer(B_Slim14_with_Spacer14)",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "Stand vs C_Battery22_no_Spacer",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    },
+    {
+      "pair": "Stand vs D_Sandmann18_no_Spacer",
+      "aabb_overlap": true,
+      "verts_a_inside_b": 0,
+      "verts_b_inside_a": 0,
+      "max_penetration_mm": 0.0,
+      "collision": false
+    }
+  ],
+  "clearances": {
+    "usb_c_1_Sandmann18": {
+      "min_clearance_mm": 10.77,
+      "collision": false,
+      "port_ly_center_mm": 26.3,
+      "plug_envelope_mm": [
+        25.0,
+        13.0,
+        7.6
+      ]
+    },
+    "usb_c_1_Battery22": {
+      "min_clearance_mm": 8.85,
+      "collision": false,
+      "port_ly_center_mm": 26.3,
+      "plug_envelope_mm": [
+        25.0,
+        13.0,
+        7.6
+      ]
+    },
+    "usb_c_2_Sandmann18": {
+      "min_clearance_mm": 10.43,
+      "collision": false,
+      "port_ly_center_mm": 43.2,
+      "plug_envelope_mm": [
+        25.0,
+        13.0,
+        7.6
+      ]
+    },
+    "usb_c_2_Battery22": {
+      "min_clearance_mm": 8.44,
+      "collision": false,
+      "port_ly_center_mm": 43.2,
+      "plug_envelope_mm": [
+        25.0,
+        13.0,
+        7.6
+      ]
+    },
+    "front_lip_visibility": {
+      "front_lip_max_v_mm": 5.0,
+      "viewing_area_bottom_mm": 5.87,
+      "active_pixel_bottom_mm": 6.27,
+      "margin_below_viewing_mm": 0.87,
+      "margin_below_active_mm": 1.27,
+      "obstruction_mm": 0.0
+    },
+    "web_glb": {
+      "file_bytes": 1053016,
+      "meshes": [
+        "Stand",
+        "Spacer",
+        "Case",
+        "Bezel",
+        "Screen",
+        "Buttons",
+        "USBCPorts",
+        "USBCTongues",
+        "USBCPins",
+        "MicroSD",
+        "MicroSDSlot",
+        "RearHardware",
+        "RearMesh"
+      ],
+      "total_tris": 43374,
+      "under_55k_budget": true,
+      "bounds_min_mm": [
+        -65.0,
+        0.0,
+        -40.0
+      ],
+      "bounds_max_mm": [
+        65.0,
+        76.74,
+        40.0
+      ]
+    },
+    "top_buttons_sd_clearance_mm": 31.0,
+    "cradle_width_clearance_per_side_mm": 0.3
+  },
+  "overall_pass": true
+}

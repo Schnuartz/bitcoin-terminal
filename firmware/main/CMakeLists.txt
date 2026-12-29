@@ -1,0 +1,24 @@
+idf_component_register(
+    SRCS
+        "bt_board.c"
+        "app_main.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        bt_core
+        bt_audio
+        bt_net
+        bt_webui
+        bt_camera
+        bt_media
+        bt_ui
+        nvs_flash
+        driver
+        freertos
+        esp_timer
+        lcd43
+        espressif__esp_board_manager
+        waveshare__waveshare_boards
+        espressif__esp_lvgl_adapter
+        lvgl__lvgl
+)

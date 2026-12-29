@@ -1,0 +1,64 @@
+{
+  "params": {
+    "tilt_deg": 18.0,
+    "case_t": 18.0,
+    "slot_play": 0.5,
+    "lip_h": 5.0,
+    "floor_min": 4.0,
+    "pocket_w0": 5.2,
+    "pocket_w1": 12.8,
+    "pocket_len": 66.0,
+    "pocket_depth": 3.0,
+    "block_len": 117.0,
+    "block_depth": 66.0,
+    "block_front": 4.5,
+    "block_round_rear": true,
+    "block_corner_r": 6.0,
+    "block_edge_r": 1.2,
+    "block_slot_ch": 0.6,
+    "cable_w": 5.4,
+    "cable_h": 5.7,
+    "cable_entry_y": 27.5,
+    "cable_bend_r": 32.0,
+    "cable_flare": 1.2,
+    "cable_nib": 0.9,
+    "fold_len": 84.0,
+    "fold_t": 4.5,
+    "fold_back_h": 34.0,
+    "fold_depth": 80.0,
+    "fold_crest_r": 7.0,
+    "fold_edge_ch": 0.6
+  },
+  "slot_width": 18.5,
+  "seat_z0": 9.716814395936527,
+  "parts": {
+    "stand_block": {
+      "seat_y0": 4.5,
+      "volume_mm3": 67590.8,
+      "size_mm": [
+        117.0,
+        66.0,
+        14.47
+      ],
+      "center_of_mass": [
+        -0.0,
+        31.53,
+        6.714
+      ]
+    },
+    "stand_fold": {
+      "seat_y0": 7.88876439095143,
+      "volume_mm3": 45958.2,
+      "size_mm": [
+        84.0,
+        78.27,
+        31.39
+      ],
+      "center_of_mass": [
+        0.0,
+        34.747,
+        11.808
+      ]
+    }
+  }
+}

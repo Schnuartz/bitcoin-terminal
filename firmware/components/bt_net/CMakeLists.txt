@@ -1,0 +1,22 @@
+idf_component_register(
+    SRCS
+        "src/bt_parsers.c"
+        "src/bt_wifi.c"
+        "src/bt_api.c"
+        "src/bt_net_service.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        bt_core
+        bt_audio
+        espressif__cjson
+        esp_http_client
+        esp_wifi
+        esp_event
+        esp_netif
+        esp-tls
+        esp_timer
+        freertos
+        nvs_flash
+        lwip
+)

@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "src/bt_webui_api.c"
+        "src/bt_webui.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        bt_core
+        bt_audio
+        bt_net
+        espressif__cjson
+        esp_http_server
+        espressif__mdns
+)

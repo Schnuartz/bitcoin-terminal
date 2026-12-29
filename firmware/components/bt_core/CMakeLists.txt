@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "src/bt_settings.c"
+        "src/bt_state.c"
+        "src/bt_chart_cache.c"
+        "src/bt_calendar.c"
+        "src/bt_calculator.c"
+        "src/bt_alerts.c"
+        "src/bt_nightmode.c"
+        "src/bt_power.c"
+        "src/bt_sound_router.c"
+        "src/bt_format.c"
+        "src/bt_wifi_qr.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        nvs_flash
+        freertos
+)

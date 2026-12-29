@@ -1,0 +1,23 @@
+﻿# Build & IDE artifacts
+build/
+firmware/build/
+firmware/build_*/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/dependencies.lock
+firmware/test_host/build/
+
+# Python / CAD scratch
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+cad/tmp/
+*.FCBak
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

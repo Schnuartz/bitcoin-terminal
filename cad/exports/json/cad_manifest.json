@@ -1,0 +1,290 @@
+{
+  "params": {
+    "case_w": 117.0,
+    "case_h": 69.0,
+    "sandmann_t": 18.0,
+    "slim_t": 14.0,
+    "battery_t": 22.0,
+    "case_corner_r": 1.7,
+    "case_back_chamfer": 1.5,
+    "case_glass_pocket_w": 114.7,
+    "case_glass_pocket_h": 67.1,
+    "case_glass_pocket_depth": 1.3,
+    "case_wall_lr": 3.0,
+    "case_wall_tb": 3.3,
+    "case_floor_18_22": 1.7,
+    "case_floor_14": 1.5,
+    "usb_y_centers": [
+      26.3,
+      43.2
+    ],
+    "usb_depth_from_glass": 9.8,
+    "usb_throat_w": 10.4,
+    "usb_throat_h": 5.0,
+    "usb_chamfer_w": 14.4,
+    "usb_chamfer_h": 9.0,
+    "btn_x_centers": [
+      32.1,
+      40.45,
+      48.8
+    ],
+    "btn_dia": 4.8,
+    "sd_x_center": 61.1,
+    "sd_w": 16.6,
+    "sd_h": 4.4,
+    "top_depth_from_glass": 8.7,
+    "boss_coords": [
+      [
+        14.35,
+        9.5
+      ],
+      [
+        14.35,
+        59.5
+      ],
+      [
+        106.35,
+        9.5
+      ],
+      [
+        106.35,
+        59.5
+      ]
+    ],
+    "boss_od": 6.0,
+    "boss_id": 2.8,
+    "boss_cs_d": 6.2,
+    "boss_depth_from_glass": 12.5,
+    "rear_hole_pos": [
+      14.0,
+      34.5
+    ],
+    "rear_hole_id": 8.5,
+    "rear_hole_od": 16.5,
+    "active_lcd_w": 93.6,
+    "active_lcd_h": 56.16,
+    "viewing_lcd_w": 94.4,
+    "viewing_lcd_h": 56.96,
+    "tilt_deg": 18.0,
+    "cradle_clearance_side": 0.3,
+    "cradle_depth_w": 24.5,
+    "seat_y_f0": 7.6,
+    "seat_z_f0": 11.4,
+    "front_lip_h": 5.0,
+    "front_lip_nose_thick": 2.0,
+    "front_lip_lead_chamfer": 0.5,
+    "base_w_bot": 130.0,
+    "base_w_top": 126.0,
+    "base_y_front_bot": 0.0,
+    "base_y_rear_bot": 80.0,
+    "base_y_front_top": 2.2,
+    "base_y_rear_top": 77.2,
+    "base_h": 12.0,
+    "base_corner_r_bot": 5.5,
+    "base_corner_r_top": 4.5,
+    "cutout_w_bot": 96.0,
+    "cutout_y0_bot": 40.5,
+    "cutout_y1_bot": 62.0,
+    "cutout_r": 4.0,
+    "cutout_chamfer": 2.0,
+    "foot_dia": 8.4,
+    "foot_depth": 0.8,
+    "foot_coords": [
+      [
+        -54.0,
+        11.0
+      ],
+      [
+        54.0,
+        11.0
+      ],
+      [
+        -46.0,
+        67.0
+      ],
+      [
+        46.0,
+        67.0
+      ]
+    ],
+    "backrest_thick": 4.8,
+    "backrest_h": 38.0,
+    "vent_u_positions": [
+      -44.0,
+      -22.0,
+      0.0,
+      22.0,
+      44.0
+    ],
+    "vent_w": 6.8,
+    "vent_h": 19.5,
+    "vent_v_center": 19.5,
+    "rail_u_positions": [
+      -33.0,
+      33.0
+    ],
+    "rail_groove_w": 6.0,
+    "rail_groove_depth": 1.2,
+    "rail_tongue_w": 5.6,
+    "rail_tongue_proud": 1.0,
+    "left_cheek_h_back": 28.0,
+    "left_cheek_h_front": 5.0,
+    "right_cheek_keep_h": 5.0,
+    "cable_ch_w": 5.2,
+    "cable_ch_h": 4.6,
+    "cable_ch_entry_y": 36.0,
+    "cable_ch_rail_x": 56.5,
+    "cable_ch_rear_y": 74.0,
+    "cable_ch_bend_r": 8.0,
+    "cable_nib_proud": 0.65,
+    "spacer_w": 116.4,
+    "spacer_h": 36.2,
+    "spacer_18_thick": 6.0,
+    "spacer_14_thick": 10.0,
+    "spacer_notch_w": 20.0,
+    "spacer_notch_h": 3.0,
+    "mesh_lin_defl": 0.05,
+    "mesh_ang_defl": 0.15
+  },
+  "parts": {
+    "bitcoin_terminal_stand": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 94986.05,
+      "bbox_min": [
+        -65.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        65.0,
+        80.0,
+        39.66
+      ],
+      "size_mm": [
+        130.0,
+        80.0,
+        39.66
+      ],
+      "stl_tris": 11420,
+      "stl_bytes": 571084,
+      "step_bytes": 291852
+    },
+    "stand_spacer_sandmann_18mm": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 21471.64,
+      "bbox_min": [
+        -58.2,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        58.2,
+        36.2,
+        7.0
+      ],
+      "size_mm": [
+        116.4,
+        36.2,
+        7.0
+      ],
+      "stl_tris": 3392,
+      "stl_bytes": 169684,
+      "step_bytes": 87954
+    },
+    "stand_spacer_slim_14mm": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 35632.55,
+      "bbox_min": [
+        -58.2,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        58.2,
+        36.2,
+        11.0
+      ],
+      "size_mm": [
+        116.4,
+        36.2,
+        11.0
+      ],
+      "stl_tris": 3392,
+      "stl_bytes": 169684,
+      "step_bytes": 88161
+    },
+    "case_slim_14mm": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 23899.38,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        117.0,
+        69.0,
+        14.0
+      ],
+      "size_mm": [
+        117.0,
+        69.0,
+        14.0
+      ],
+      "stl_tris": 8168,
+      "stl_bytes": 408484,
+      "step_bytes": 112644
+    },
+    "case_battery_22mm": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 34433.9,
+      "bbox_min": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "bbox_max": [
+        117.0,
+        69.0,
+        22.0
+      ],
+      "size_mm": [
+        117.0,
+        69.0,
+        22.0
+      ],
+      "stl_tris": 10392,
+      "stl_bytes": 519684,
+      "step_bytes": 120147
+    }
+  },
+  "desk_frame_screen_datum": {
+    "case_w_range_mm": [
+      0.5,
+      18.5
+    ],
+    "screen_center_desk_mm": [
+      0.0,
+      18.9268,
+      43.9951
+    ],
+    "screen_normal_desk": [
+      0.0,
+      -0.951057,
+      0.309017
+    ],
+    "screen_up_desk": [
+      0.0,
+      0.309017,
+      0.951057
+    ],
+    "active_width_mm": 93.6,
+    "active_height_mm": 56.16,
+    "tilt_deg": 18.0
+  }
+}

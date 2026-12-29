@@ -1,0 +1,26 @@
+idf_component_register(
+    SRCS
+        "src/bt_ui_theme.c"
+        "src/bt_ui_world_data.c"
+        "src/bt_ui_nav.c"
+        "src/bt_scr_price.c"
+        "src/bt_scr_chart.c"
+        "src/bt_scr_mempool.c"
+        "src/bt_scr_mining.c"
+        "src/bt_scr_market.c"
+        "src/bt_scr_bitaxe.c"
+        "src/bt_scr_calculator.c"
+        "src/bt_scr_clock.c"
+        "src/bt_scr_config.c"
+        "src/bt_scr_slideshow.c"
+        "src/bt_ui.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        bt_core
+        bt_audio
+        bt_net
+        bt_camera
+        bt_media
+        lvgl__lvgl
+)

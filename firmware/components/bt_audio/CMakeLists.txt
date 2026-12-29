@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS
+        "src/bt_synth.c"
+        "src/bt_audio.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        bt_core
+        driver
+        freertos
+        lcd43
+        espressif__esp_board_manager
+)

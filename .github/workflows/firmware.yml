@@ -1,0 +1,155 @@
+name: Firmware Build & Release (ESP32-P4)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware.yml'
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  host-tests:
+    name: Host Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build deps
+        run: sudo apt-get update && sudo apt-get install -y cmake gcc libpng-dev libcjson-dev git
+
+      - name: Fetch cJSON & LVGL 9.5.0
+        run: |
+          mkdir -p /tmp/bt-deps
+          git clone --depth 1 --branch v1.7.18 https://github.com/DaveGamble/cJSON.git /tmp/bt-deps/cJSON
+          git clone --depth 1 --branch v9.5.0 https://github.com/lvgl/lvgl.git /tmp/bt-deps/lvgl
+
+      - name: Build & run unit tests + LVGL screenshot renderer
+        run: |
+          mkdir -p /tmp/bt-host
+          cmake -S firmware/test_host -B /tmp/bt-host \
+            -DCJSON_DIR=/tmp/bt-deps/cJSON \
+            -DLVGL_DIR=/tmp/bt-deps/lvgl
+          cmake --build /tmp/bt-host -j$(nproc)
+          /tmp/bt-host/test_unit
+          /tmp/bt-host/render_screens firmware/test_host/screenshots
+
+      - name: Upload rendered screen PNGs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: firmware/test_host/screenshots/*.png
+
+  build-esp32p4:
+    name: Build ESP32-P4 (${{ matrix.profile }})
+    needs: host-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: rev3
+            defaults: "sdkconfig.defaults;components/gen_bmgr_codes/board_manager.defaults"
+            chip_label: "ESP32-P4 Rev3.x (250 MHz PSRAM)"
+          - profile: rev1_3
+            defaults: "sdkconfig.defaults;profiles/rev1_3.defaults;components/gen_bmgr_codes/board_manager.defaults"
+            chip_label: "ESP32-P4 Rev1.3 (200 MHz PSRAM)"
+    container:
+      image: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.profile }} firmware
+        working-directory: firmware
+        run: |
+          BUILD_DIR=/tmp/build_${{ matrix.profile }}
+          idf.py -B "$BUILD_DIR" \
+            -D SDKCONFIG="$BUILD_DIR/sdkconfig" \
+            -D SDKCONFIG_DEFAULTS="${{ matrix.defaults }}" \
+            set-target esp32p4
+          idf.py -B "$BUILD_DIR" \
+            -D SDKCONFIG="$BUILD_DIR/sdkconfig" \
+            build
+
+      - name: Merge flashable binary (0x0)
+        working-directory: firmware
+        run: |
+          BUILD_DIR=/tmp/build_${{ matrix.profile }}
+          mkdir -p dist
+          python -m esptool --chip esp32p4 merge-bin \
+            -o "dist/bitcoin-terminal-${{ matrix.profile }}-merged.bin" \
+            --flash-mode dio --flash-freq 80m --flash-size 32MB \
+            0x2000  "$BUILD_DIR/bootloader/bootloader.bin" \
+            0x8000  "$BUILD_DIR/partition_table/partition-table.bin" \
+            0x19000 "$BUILD_DIR/ota_data_initial.bin" \
+            0x20000 "$BUILD_DIR/bitcoin_terminal.bin"
+          cp "$BUILD_DIR/bitcoin_terminal.bin" "dist/bitcoin-terminal-${{ matrix.profile }}-app.bin"
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitcoin-terminal-${{ matrix.profile }}
+          path: firmware/dist/*
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-esp32p4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Prepare ESP Web Tools manifest.json
+        run: |
+          mkdir -p out
+          cp release-assets/bitcoin-terminal-rev3/* out/
+          cp release-assets/bitcoin-terminal-rev1_3/* out/
+          VERSION="${GITHUB_REF_NAME#v}"
+          cat > out/manifest.json <<EOF
+          {
+            "name": "Bitcoin Terminal",
+            "version": "${VERSION}",
+            "new_install_prompt_erase": true,
+            "builds": [
+              {
+                "chipFamily": "ESP32-P4",
+                "parts": [
+                  { "path": "bitcoin-terminal-rev3-merged.bin", "offset": 0 }
+                ]
+              }
+            ]
+          }
+          EOF
+          cat > out/manifest-rev1_3.json <<EOF
+          {
+            "name": "Bitcoin Terminal (Rev1.3)",
+            "version": "${VERSION}",
+            "new_install_prompt_erase": true,
+            "builds": [
+              {
+                "chipFamily": "ESP32-P4",
+                "parts": [
+                  { "path": "bitcoin-terminal-rev1_3-merged.bin", "offset": 0 }
+                ]
+              }
+            ]
+          }
+          EOF
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true
