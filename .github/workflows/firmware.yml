@@ -71,6 +71,7 @@ jobs:
       - name: Build ${{ matrix.profile }} firmware
         working-directory: firmware
         run: |
+          . /opt/esp/idf/export.sh >/dev/null
           BUILD_DIR=/tmp/build_${{ matrix.profile }}
           idf.py -B "$BUILD_DIR" \
             -D SDKCONFIG="$BUILD_DIR/sdkconfig" \
@@ -83,6 +84,7 @@ jobs:
       - name: Merge flashable binary (0x0)
         working-directory: firmware
         run: |
+          . /opt/esp/idf/export.sh >/dev/null
           BUILD_DIR=/tmp/build_${{ matrix.profile }}
           mkdir -p dist
           python -m esptool --chip esp32p4 merge-bin \
